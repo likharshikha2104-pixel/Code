@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="UTF-8">
+<title>PhishGuard Cyber Defense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <video autoplay muted loop playsinline id="bgVideo">
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="video-overlay"></div>
+    <div id="dangerOverlay" class="danger-overlay">
+    ⚠ INTRUSION DETECTED ⚠
+</div>
+
+<div class="scanlines"></div>
+
+<div class="background-overlay"></div>
+<div class="grid"></div>
+
+<div class="container">
+
+<header>
+    <h1 class="glow">PHISHGUARD</h1>
+    <p>Autonomous Cyber Threat Intelligence System</p>
+</header>
+<header>
+    <div class="logo-container">
+    <img src="logo.png" class="project-logo">
+    <div class="radar-scan"></div>
+</div>
+    <h1>Cyber Attack Detection Dashboard</h1>
+</header>
+
+<section class="dashboard">
+    <div class="live-stats">
+    <h3>Total Attacks Detected: <span id="totalCount">0</span></h3>
+</div>
+
+    <div class="card">
+        <h2>System Status</h2>
+        <div class="status-dot"></div>
+        <p id="systemStatus">Initializing Security Protocol...</p>
+    </div>
+
+    <div class="card">
+        <h2>Threat Level</h2>
+        <p id="threatLevel" class="safe">SAFE</p>
+        <div class="meter">
+            <div id="meterFill"></div>
+        </div>
+    </div>
+
+</section>
+<!-- ✅ LIVE ANALYTICS GRAPH -->
+<section class="analytics">
+    <h2>Live Threat Analytics</h2>
+    <canvas id="attackChart"></canvas>
+</section>
+
+<section class="terminal">
+    <h2>Live Threat Terminal</h2>
+    <div id="terminalOutput"></div>
+</section>
+
+</div>
+
+<footer>
+    © 2026 PhishGuard | Advanced AI Cyber Shield
+</footer>
+
+<div id="attackerPopup" class="attacker-popup">
+    ⚠ Incoming Attack Detected<br>
+    Location: Moscow, Russia<br>
+    IP: 185.XX.XX.XX
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="./script.js"></script>
+
+<div id="cyberAlert" class="cyber-alert">
+    <div class="alert-box">
+        <h2>⚠ HIGH SEVERITY ATTACK DETECTED</h2>
+        <p>Suspicious traffic spike detected in system network.</p>
+    </div>
+</div>
+<h2>📊 Attack Statistics</h2>
+<canvas id="chart" width="400" height="200"></canvas>
+</body>
+</html>

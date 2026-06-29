@@ -1,0 +1,389 @@
+/* VIDEO BACKGROUND FIX */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -10;
+     animation: zoomEffect 20s infinite alternate ease-in-out;
+}
+
+
+
+@keyframes zoomEffect {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);;
+    z-index: -5;
+}
+/* Background Video */
+.bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Dark overlay for readability */
+.video-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    color: #c2f1db;
+    overflow-x: hidden;
+
+  
+}
+
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 50px 50px; }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+.glow {
+    font-size: 45px;
+    text-shadow: 0 0 10px #35ea96, 0 0 20px #00ff88;
+}
+
+/* Dashboard Cards */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(45, 221, 139, 0.08);
+    border: 1px solid #00ff88;
+    padding: 25px;
+    width: 320px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px #00ff88;
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px #00ff88;
+}
+
+/* Status dot */
+.status-dot {
+    width: 15px;
+    height: 15px;
+    background: #00ff88;
+    border-radius: 50%;
+    margin: 10px 0;
+    box-shadow: 0 0 10px #090909;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+/* Threat Styles */
+.safe { color: #00ff88; }
+.warning { color: yellow; }
+.danger { color: red; }
+
+/* Meter */
+.meter {
+    width: 100%;
+    height: 10px;
+    background: #222;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+#meterFill {
+    height: 100%;
+    width: 28%;
+    background: #263dec;
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+/* Terminal */
+.terminal {
+    margin: 40px;
+    border: 1px solid #83f087;
+    padding: 20px;
+    height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 0 15px #0f0f0f;
+    background: rgba(0,0,0,0.7);
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+}
+/* DANGER FLASH OVERLAY */
+.danger-overlay {
+    position: fixed;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-size: 50px;
+    color: red;
+    font-weight: bold;
+    text-shadow: 0 0 20px red;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+}
+
+.danger-active {
+    opacity: 1;
+    animation: glitch 0.3s infinite;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(3px, -3px); }
+    60% { transform: translate(-3px, -3px); }
+    80% { transform: translate(3px, 3px); }
+    100% { transform: translate(0); }
+}
+
+/* Screen Shake */
+.shake {
+    animation: shakeScreen 0.3s;
+}
+
+@keyframes shakeScreen {
+    0% { transform: translate(0px); }
+    25% { transform: translate(5px); }
+    50% { transform: translate(-5px); }
+    75% { transform: translate(5px); }
+    100% { transform: translate(0px); }
+}
+
+/* Scanline overlay */
+.scanlines {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 136, 0.05) 3px
+    );
+    pointer-events: none;
+    z-index: 998;
+}
+
+.alertFlash {
+    animation: redFlash 0.3s ease-in-out 3;
+}
+
+@keyframes redFlash {
+    0% { background-color: rgba(255,0,0,0.2); }
+    50% { background-color: rgba(255,0,0,0.6); }
+    100% { background-color: rgba(255,0,0,0.2); }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+.ai-meter {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.ai-text {
+    margin-top: -90px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.attacker-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,0,0,0.8);
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+    font-weight: bold;
+    animation: popup 0.5s ease-in-out;
+}
+
+@keyframes popup {
+    from { transform: translateX(200px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.analytics {
+    width: 80%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+#attackChart {
+    width: 100%;
+    height: 350px;   /* This is the key */
+    display: block;
+}
+
+.analytics canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+.analytics {
+    width: 80%;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00ff88;
+}
+
+#attackChart {
+    width: 100%;
+    height: 300px;
+}
+.live-stats {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #00ff88;
+}
+.analytics {
+    box-shadow: 0 0 15px #00ff88;
+    transition: 0.3s;
+}
+/* ===== CYBER ALERT POPUP ===== */
+
+.cyber-alert {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.20s ease;
+    z-index: 9999;
+}
+
+.cyber-alert.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.alert-box {
+    background: black;
+    padding: 30px 50px;
+    border: 2px solid red;
+    box-shadow: 0 0 30px red;
+    text-align: center;
+    animation: pulse 1s infinite alternate;
+}
+
+.alert-box h2 {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.alert-box p {
+    color: white;
+}
+
+@keyframes pulse {
+    from { box-shadow: 0 0 20px red; }
+    to { box-shadow: 0 0 40px red; }
+}
+.project-logo{
+    position:absolute;
+    top:15px;
+    left:20px;
+    width:180px;
+    filter: drop-shadow(0 0 12px #00ff88);
+    transition:0.4s;
+}
+.project-logo{
+    width:180px;
+    position:absolute;
+    top:15px;
+    left:20px;
+    filter: drop-shadow(0 0 12px #00ff88);
+}
+
+
+.attack-glow{
+    filter: drop-shadow(0 0 20px red)
+            drop-shadow(0 0 40px red);
+}
+.logo-container{
+    position:absolute;
+    top:15px;
+    left:20px;
+    width:180px;
+    height:180px;
+}
+
+.logo-container img{
+    width:100%;
+    position:absolute;
+    z-index:2;
+}
+
+.radar-scan{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background: conic-gradient(
+        rgba(0,255,136,0.6),
+        rgba(0,255,136,0.1),
+        transparent
+    );
+    animation: radarSpin 4s linear infinite;
+    z-index:1;
+}
+
+@keyframes radarSpin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
